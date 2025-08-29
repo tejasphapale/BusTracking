@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Bus Tracking Login</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-image: url("https://www.abhibus.com/blog/wp-content/uploads/2023/06/Karnataka-Government-Introduces-Shakti-Scheme.jpg-e1686052960406-696x385.jpg");
+            background-size: cover;
+            background-position: center;
+            font-family: Arial, sans-serif;
+        }
+        .login-container {
+            border: 5px solid rgb(90, 90, 90);
+            border-radius: 20px;
+            background-color: rgba(3, 3, 3, 0.6);
+            box-shadow: 10px 10px 25px rgba(0,0,0,0.5);
+            width: 350px;
+            padding: 30px;
+            color: white;
+            position: absolute;
+            top: 50%;
+            right: 8%;
+            transform: translateY(-50%);
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        input {
+            width: 100%;
+            height: 40px;
+            border: solid 2px white;
+            border-radius: 30px;
+            padding: 0 15px;
+            margin: 10px 0;
+            font-size: 16px;
+        }
+        input::placeholder {
+            font-size: small;
+        }
+        button {
+            width: 100%;
+            height: 40px;
+            background-color: rgb(71, 173, 71);
+            border: none;
+            border-radius: 20px;
+            font-size: 18px;
+            color: white;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: rgb(50, 150, 50);
+        }
+        #demo {
+            margin-top: 15px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <h1>Login Here</h1>
+        <form action="index.html" method="POST">
+            <label for="name">Name</label>
+            <input type="text" placeholder="Enter Name" id="name" name="username" required>
+
+            <label for="password">Password</label>
+            <input type="password" placeholder="Enter password" id="password" name="password" required>
+            
+            <button type="submit">Login</button>
+        </form>
+        <div id="demo"></div>
+    </div>
+
+    <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+    <script>
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({pageLanguage:'en'}, 'demo');
+        }
+    </script>
+</body>
+</html>

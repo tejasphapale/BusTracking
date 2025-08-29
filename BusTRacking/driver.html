@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Bus Location Uploader</title>
+</head>
+<body>
+  <h2>📍 Bus GPS Tracking</h2>
+  <p>This page automatically sends your bus location to the server every 10 seconds.</p>
+
+  <script>
+    setInterval(() => {
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(pos => {
+          let lat = pos.coords.latitude;
+          let lon = pos.coords.longitude;
+
+          fetch("update_location.php", {
+            method: "POST",
+            headers: { "Content-Type": "application/x-www-form-urlencoded" },
+            body: `bus_id=MH12-BUS01&latitude=${lat}&longitude=${lon}&device_id=DEVICE12345`
+          }).then(res => res.text())
+            .then(data => console.log("Server:", data));
+        });
+      } else {
+        console.log("GPS not supported");
+      }
+    }, 10000); // every 10 seconds
+  </script>
+</body>
+</html>
+
